@@ -47,15 +47,24 @@
             return _polls.SingleOrDefault(p => p.Id == pollId);
         }
 
-        public bool Update(Poll poll)
+        public bool Update(int id, Poll poll)
         {
-            var existingPoll = Get(poll.Id);
+            var existingPoll = Get(id);
             if (existingPoll == null)
                 return false;
 
             existingPoll.Title = poll.Title;
             existingPoll.Description = poll.Description;
 
+            return true;
+        }
+
+        public bool Delete(int pollId)
+        {
+            var poll = Get(pollId);
+            if (poll == null)
+                return false;
+            _polls.Remove(poll);
             return true;
         }
     }

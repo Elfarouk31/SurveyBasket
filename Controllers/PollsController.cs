@@ -49,9 +49,19 @@ namespace SurveyBasket.Controllers
             if (poll == null)
                 return BadRequest();
 
-            if (!_pollService.Update(poll))
+            if (!_pollService.Update(id, poll))
                 return NotFound();
 
+            return NoContent();
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult Delete(int id)
+        {
+            var poll = _pollService.Get(id);
+            if (poll == null)
+                return NotFound();
+            _pollService.Delete(id);
             return NoContent();
         }
     }
